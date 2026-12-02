@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-night-950: #0c041a;
+  --color-night-900: #16092d;
+  --color-night-800: #241046;
+  --color-pastel-pink: #ffb3d9;
+  --color-pastel-lavender: #d9b8ff;
+  --color-pastel-peach: #ffd2b8;
+}
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: #0c041a;
+    color: #ffffff;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom dreamy scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0c041a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #b87cff, #ff8ec7);
+    border-radius: 9999px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Animated gradient text */
+.text-magical-gradient {
+  background: linear-gradient(
+    115deg,
+    #ffffff 0%,
+    #ffb8dc 22%,
+    #dfc2ff 48%,
+    #ffd7be 72%,
+    #ffffff 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerFlow 6s ease-in-out infinite;
+}
+
+.bg-aurora-animated {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 166, 214, 0.22),
+    rgba(193, 140, 255, 0.2),
+    rgba(255, 206, 176, 0.18),
+    rgba(119, 64, 196, 0.26)
+  );
+  background-size: 300% 300%;
+  animation: auroraShift 12s ease infinite;
+}
+
+/* Luxury glassmorphism */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(217, 184, 255, 0.06) 50%,
+    rgba(255, 179, 217, 0.08) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 24px 64px -12px rgba(8, 2, 20, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Glowing primary button */
+.glow-button {
+  position: relative;
+  background: linear-gradient(120deg, #ff8ec7 0%, #c48bff 52%, #ffbd9b 100%);
+  background-size: 200% 200%;
+  animation: auroraShift 5s ease infinite;
+  box-shadow:
+    0 0 28px rgba(255, 142, 199, 0.45),
+    0 0 60px rgba(196, 139, 255, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.glow-button:hover {
+  transform: translateY(-2px) scale(1.025);
+  box-shadow:
+    0 0 38px rgba(255, 142, 199, 0.68),
+    0 0 80px rgba(196, 139, 255, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.glow-button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* 3D Gift Box Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* CSS Animated Heart (Section 6) */
+.css-heart-wrapper {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  animation: heartbeat 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 26px rgba(255, 142, 199, 0.72))
+    drop-shadow(0 0 58px rgba(217, 184, 255, 0.45));
+}
+
+.css-heart {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  margin: 24px auto 0;
+  transform: rotate(-45deg);
+  background: #ff94cb;
+  border-radius: 10px;
+}
+
+.css-heart::before,
+.css-heart::after {
+  content: "";
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #ff94cb;
+}
+
+.css-heart::before {
+  top: -34px;
+  left: 0;
+  background: radial-gradient(circle at 38% 35%, #ffd9ec 0%, #ff94cb 62%);
+}
+
+.css-heart::after {
+  top: 0;
+  left: 34px;
+}
+
+/* Candle flame flicker */
+.candle-flame {
+  transform-origin: center bottom;
+  animation: flameFlicker 1.1s ease-in-out infinite alternate;
+}
+
+.candle-smoke {
+  animation: smokeRise 1.6s ease-out forwards;
+}
+
+@keyframes shimmerFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes auroraShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.12);
+  }
+  32% {
+    transform: scale(0.98);
+  }
+  48% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(1) rotate(-2deg) skewX(1deg);
+  }
+  35% {
+    transform: scale(1.06, 0.96) rotate(2deg) skewX(-2deg);
+  }
+  70% {
+    transform: scale(0.96, 1.07) rotate(-1.5deg) skewX(2deg);
+  }
+  100% {
+    transform: scale(1.04) rotate(1.5deg) skewX(-1deg);
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.75;
+    transform: translateY(0) scale(0.5);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translateY(-22px) translateX(5px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) translateX(-4px) scale(1.7);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candle-flame,
+  .css-heart-wrapper,
+  .animate-float-slow,
+  .text-magical-gradient {
+    animation: none;
+  }
+}
